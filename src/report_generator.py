@@ -75,8 +75,9 @@ def build_styles():
         ),
         "StatValue": ParagraphStyle(
             "StatValue", parent=base["Normal"],
-            fontSize=20, textColor=PRIMARY,
-            alignment=TA_CENTER, fontName="Helvetica-Bold"
+            fontSize=14, textColor=PRIMARY,
+            alignment=TA_CENTER, fontName="Helvetica-Bold",
+            wordWrap="CJK",
         ),
         "StatLabel": ParagraphStyle(
             "StatLabel", parent=base["Normal"],
@@ -206,8 +207,10 @@ def stat_cards(stats: dict, styles: dict):
     row_vals   = [card_data[i][0] for i in range(n)]
     row_labels = [card_data[i][1] for i in range(n)]
 
+    usable_width = A4[0] - 3 * cm   # subtract left + right margins
+    col_w = usable_width / n
     tbl = Table([row_vals, row_labels],
-                colWidths=[A4[0] / n - 1 * cm] * n)
+                colWidths=[col_w] * n)
     tbl.setStyle(TableStyle([
         ("BACKGROUND",  (0, 0), (-1, -1), ACCENT),
         ("ROUNDEDCORNERS", [6]),
